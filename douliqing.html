@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>兜里卿 · 新版官网改版 Demo 预览（示意版）</title>
+  <style>
+    :root {
+      --bg: #fdfaf7;
+      --bg-soft: #f7efe8;
+      --card: #ffffff;
+      --text: #2a2421;
+      --muted: #6e625b;
+      --accent: #d96b52;
+      --accent-dark: #bf543c;
+      --accent-soft: #fbe9e4;
+      --ink-blue: #3b5573;
+      --line: #eaded4;
+      --shadow: 0 12px 36px rgba(74, 48, 34, 0.08);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 示意版顶部提示条 */
+    .demo-banner {
+      background: #2a2421;
+      color: #f7efe8;
+      font-size: 13px;
+      text-align: center;
+      padding: 9px 16px;
+      letter-spacing: 0.2px;
+    }
+
+    .demo-banner strong {
+      color: #ffb8a8;
+      font-weight: 600;
+    }
+
+    .container {
+      width: min(1080px, 100% - 32px);
+      margin: 0 auto;
+    }
+
+    /* 导航 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(253, 250, 247, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 19px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #f49b83, #d96b52);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 17px;
+      box-shadow: 0 6px 14px rgba(217, 107, 82, 0.28);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(217, 107, 82, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-soft);
+    }
+
+    /* 首屏 Hero */
+    .hero {
+      padding: 64px 0 72px;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4.6vw, 48px);
+      line-height: 1.22;
+      letter-spacing: -0.5px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p.lead {
+      font-size: 17px;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hero-meta span::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* 手机桌面互动预览框 */
+    .phone-stage {
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone-frame {
+      width: 290px;
+      height: 540px;
+      background: #1f1b19;
+      border-radius: 40px;
+      padding: 12px;
+      box-shadow: 0 26px 60px rgba(42, 36, 33, 0.24);
+      position: relative;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 30px;
+      background: linear-gradient(180deg, #fceee5 0%, #f5e2d8 48%, #e4ecf2 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .phone-status {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: #4f433d;
+    }
+
+    .phone-clock {
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .phone-clock .time {
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1;
+      color: #3a302b;
+      letter-spacing: -1px;
+    }
+
+    .phone-clock .date {
+      font-size: 12px;
+      color: #70625a;
+      margin-top: 6px;
+    }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px 10px;
+      margin: 18px 0 auto;
+    }
+
+    .app-icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      color: #5e514a;
+    }
+
+    .app-icon i {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.72);
+      display: block;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .pet-zone {
+      position: relative;
+      height: 138px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.42);
+      border: 1px dashed rgba(217, 107, 82, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 14px;
+    }
+
+    .pet-bubble {
+      position: absolute;
+      top: 12px;
+      background: #fff;
+      color: var(--text);
+      font-size: 11.5px;
+      padding: 6px 12px;
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      max-width: 210px;
+      text-align: center;
+    }
+
+    .pet-character {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.25s ease;
+      animation: gentle-walk 4.8s ease-in-out infinite;
+    }
+
+    .pet-character:hover {
+      transform: scale(1.06);
+    }
+
+    @keyframes gentle-walk {
+      0%, 100% { transform: translateX(-28px) translateY(0); }
+      25% { transform: translateX(-8px) translateY(-4px); }
+      50% { transform: translateX(28px) translateY(0); }
+      75% { transform: translateX(8px) translateY(-4px); }
+    }
+
+    .pet-head {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffdcc6;
+      border: 2.5px solid #4a352c;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .pet-head::before {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: -2px;
+      right: -2px;
+      height: 20px;
+      background: #3d3330;
+      border-radius: 24px 24px 10px 10px;
+    }
+
+    .pet-eye {
+      width: 5px;
+      height: 6px;
+      border-radius: 50%;
+      background: #3a2b25;
+      margin-top: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pet-body {
+      width: 34px;
+      height: 28px;
+      background: #6c88a8;
+      border: 2.5px solid #4a352c;
+      border-radius: 12px 12px 8px 8px;
+      margin-top: -3px;
+    }
+
+    .pet-hint {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .pet-switch {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* 通用区块 */
+    section {
+      padding: 68px 0;
+    }
+
+    .section-soft {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 44px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(26px, 3.4vw, 34px);
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+
+    /* 卡片网格 */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    /* 步骤 */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    /* 定价 */
+    .pricing-wrap {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .price-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-card.featured {
+      border-color: var(--accent);
+      position: relative;
+    }
+
+    .price-tag {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .price-value {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 10px 0 6px;
+    }
+
+    .price-value small {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .price-list {
+      list-style: none;
+      margin: 18px 0 26px;
+      display: grid;
+      gap: 10px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .price-list li::before {
+      content: "• ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* 隐私与开源 */
+    .trust-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .trust-box h3 {
+      font-size: 17px;
+      margin-bottom: 10px;
+      color: var(--ink-blue);
+    }
+
+    .trust-box p {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    /* 底部 CTA */
+    .cta-panel {
+      background: linear-gradient(135deg, #2a2421, #4a352c);
+      color: #fff;
+      border-radius: 26px;
+      padding: 52px 32px;
+      text-align: center;
+    }
+
+    .cta-panel h2 {
+      font-size: clamp(24px, 3vw, 32px);
+      margin-bottom: 12px;
+    }
+
+    .cta-panel p {
+      color: rgba(255, 255, 255, 0.78);
+      max-width: 520px;
+      margin: 0 auto 26px;
+      font-size: 15px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 32px 0 44px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 40px 0 56px;
+        text-align: center;
+      }
+
+      .hero p.lead {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions,
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .grid-3,
+      .steps,
+      .pricing-wrap,
+      .trust-box {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <strong>新版官网改版 Demo 预览（示意版）</strong> · 仅供效果查看，非正式上线官网 · 点击下载/体验将跳转原站
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-badge">兜</span>
+        <span>兜里卿</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">核心亮点</a>
+        <a href="#how">定制流程</a>
+        <a href="#pricing">价格说明</a>
+        <a href="#privacy">开源与隐私</a>
+      </nav>
+      <a class="btn btn-primary" href="https://apps.xfeixie.com/shoujichongwu/" target="_blank" rel="noopener">前往原站下载</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="container hero">
+      <div>
+        <div class="pill">Android 桌面陪伴宠物 · 客户端已开源</div>
+        <h1>把想念的 TA，变成<span>在手机屏幕上散步</span>的小人</h1>
+        <p class="lead">
+          各自忙碌的时候，打开手机就能看到对方的小人走到屏幕角落、坐下看书、轻轻晃动。支持上传真人照片 AI 定制，也内置预设角色开箱即用。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://apps.xfeixie.com/shoujichongwu/" target="_blank" rel="noopener">体验兜里卿（跳原站）</a>
+          <a class="btn btn-secondary" href="#how">看看怎么定制</a>
+        </div>
+        <div class="hero-meta">
+          <span>微信登录首赠 1 次免费定制</span>
+          <span>之后每次仅 ¥5</span>
+          <span>MIT 协议开源客户端</span>
+        </div>
+      </div>
+
+      <div class="phone-stage">
+        <div>
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div>
+                <div class="phone-status">
+                  <span>10:20</span>
+                  <span>5G · 92%</span>
+                </div>
+                <div class="phone-clock">
+                  <div class="time">10:20</div>
+                  <div class="date">12月30日 星期三</div>
+                </div>
+                <div class="app-grid" aria-hidden="true">
+                  <div class="app-icon"><i></i><span>微信</span></div>
+                  <div class="app-icon"><i></i><span>相册</span></div>
+                  <div class="app-icon"><i></i><span>音乐</span></div>
+                  <div class="app-icon"><i></i><span>日历</span></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="pet-zone">
+                  <div class="pet-bubble" id="petBubble">在等你忙完呀，记得喝点温水。</div>
+                  <div class="pet-character" id="petBtn" title="点我换一句话">
+                    <div class="pet-head">
+                      <span class="pet-eye"></span>
+                      <span class="pet-eye"></span>
+                    </div>
+                    <div class="pet-body" id="petBody"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pet-switch">
+            <button class="chip active" type="button" onclick="switchPet('molan', this)">预设 · 墨蓝</button>
+            <button class="chip" type="button" onclick="switchPet('custom', this)">照片定制示意</button>
+          </div>
+          <p class="pet-hint">轻点桌面小人，可切换陪伴气泡文案（交互示意）</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section-soft">
+      <div class="container">
+        <div class="section-head">
+          <h2>不止是桌面装饰，是忙碌间隙的小确幸</h2>
+          <p>把原来零散的安装说明，整理成一眼就能看懂的产品体验与情感价值。</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">✦</div>
+            <h3>桌面自由散步与互动</h3>
+            <p>支持在 Android 桌面悬浮走动，随时拖动改变位置，长按即可唤出设置菜单，不打扰日常操作。</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">◎</div>
+            <h3>照片 AI 定制专属小人</h3>
+            <p>上传一张获得本人同意的成年人照片，由 AI 转化生成专属动作形象，打包为流畅省电的 WebP 动画下载到本机播放。</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">☾</div>
+            <h3>内置预设，零门槛先体验</h3>
+            <p>暂时没准备照片也没关系，应用内置二次元风格男生预设角色「墨蓝」，安装后即可立刻开始桌面陪伴。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="container">
+      <div class="section-head">
+        <h2>三步把 TA 请到桌面上</h2>
+        <p>清晰透明的定制流程，从下载安装到专属小人上线，几分钟就能完成。</p>
+      </div>
+      <div class="steps">
+        <div class="card">
+          <span class="step-num">STEP 01</span>
+          <h3>安装应用并先试预设</h3>
+          <p>在 Android 手机安装兜里卿，先体验预设角色「墨蓝」的走动、拖动与长按设置效果。</p>
+        </div>
+        <div class="card">
+          <span class="step-num">STEP 02</span>
+          <h3>微信登录上传照片</h3>
+          <p>通过微信登录领取首赠的 1 次免费定制机会，上传清晰且已获本人同意的成年人照片。</p>
+        </div>
+        <div class="card">
+          <span class="step-num">STEP 03</span>
+          <h3>生成动画下载本机</h3>
+          <p>云端 AI 完成动作生成后打包为 WebP 动画下载到手机，从此打开屏幕就能看到 TA 在角落陪你。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section-soft">
+      <div class="container">
+        <div class="section-head">
+          <h2>透明简单，没有套路</h2>
+          <p>不搞复杂订阅制，先免费试用、满意了再按次定制。</p>
+        </div>
+        <div class="pricing-wrap">
+          <div class="price-card">
+            <h3>免费体验</h3>
+            <div class="price-value">¥0 <small>/ 起步</small></div>
+            <ul class="price-list">
+              <li>客户端免费使用，Android 代码已开源</li>
+              <li>内置预设角色「墨蓝」直接调用</li>
+              <li>微信登录首次赠送 1 次免费照片定制</li>
+            </ul>
+            <a class="btn btn-secondary" href="https://apps.xfeixie.com/shoujichongwu/" target="_blank" rel="noopener">前往原站获取</a>
+          </div>
+          <div class="price-card featured">
+            <span class="price-tag">按需定制</span>
+            <h3>照片专属定制</h3>
+            <div class="price-value">¥5 <small>/ 次</small></div>
+            <ul class="price-list">
+              <li>免费次数用完后，每次新定制仅 ¥5</li>
+              <li>无强制包月或自动续费</li>
+              <li>生成 WebP 动画包下载至本机流畅播放</li>
+            </ul>
+            <a class="btn btn-primary" href="https://apps.xfeixie.com/shoujichongwu/" target="_blank" rel="noopener">查看定制说明</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" class="container">
+      <div class="section-head">
+        <h2>开源可查，也把隐私边界讲在前面</h2>
+        <p>情侣照片很珍贵，因此把数据流向和使用边界提前说清楚。</p>
+      </div>
+      <div class="trust-box">
+        <div>
+          <h3>Android 客户端 MIT 开源</h3>
+          <p>客户端代码已在 GitHub / Gitee 按 MIT 协议开源，欢迎开发者与技术爱好者查阅和监督，用得更安心。</p>
+        </div>
+        <div>
+          <h3>照片处理与授权提醒</h3>
+          <p>照片定制依赖云端服务器及 AI 接口处理（云端与支付部分未开源）。请仅上传已获得本人同意的成年人照片，切勿上传敏感、未成年人或未授权的隐私照片。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" style="padding-top: 12px;">
+      <div class="cta-panel">
+        <h2>想给 TA 的桌面加一个可爱的小惊喜？</h2>
+        <p>本页为「兜里卿」新版官网改版 Demo 示意版预览，正式下载、完整说明与联系邮箱请前往原站。</p>
+        <a class="btn btn-primary" href="https://apps.xfeixie.com/shoujichongwu/" target="_blank" rel="noopener">打开兜里卿原站</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>新版官网改版 Demo 预览（示意版） · 产品信息整理自兜里卿公开页面 · 原站联系邮箱：a@xfeixie.com</p>
+    </div>
+  </footer>
+
+  <script>
+    const quotes = [
+      "在等你忙完呀，记得喝点温水。",
+      "今天也在屏幕角落乖乖陪着你。",
+      "累了就抬头歇一分钟，我在这呢。",
+      "长按我可以唤出设置菜单哦。"
+    ];
+    let quoteIndex = 0;
+
+    document.getElementById("petBtn").addEventListener("click", () => {
+      quoteIndex = (quoteIndex + 1) % quotes.length;
+      document.getElementById("petBubble").textContent = quotes[quoteIndex];
+    });
+
+    function switchPet(mode, el) {
+      document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+      el.classList.add("active");
+      const body = document.getElementById("petBody");
+      const bubble = document.getElementById("petBubble");
+      if (mode === "molan") {
+        body.style.background = "#6c88a8";
+        bubble.textContent = "我是预设角色「墨蓝」，开箱就能陪你。";
+      } else {
+        body.style.background = "#d98470";
+        bubble.textContent = "上传照片后，我就是你的专属小人啦。";
+      }
+    }
+  </script>
+</body>
+</html>

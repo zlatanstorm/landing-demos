@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNDER20 Head Tracking · 新版官网改版 Demo 预览（示意版）</title>
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --bg-elev: #13171d;
+      --card: #171c24;
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #f3f5f8;
+      --muted: #98a2b3;
+      --accent: #ff5b36;
+      --accent-soft: rgba(255, 91, 54, 0.14);
+      --ok: #3ad29f;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at 80% 0%, rgba(255, 91, 54, 0.12), transparent 36%),
+        radial-gradient(circle at 10% 18%, rgba(88, 130, 255, 0.08), transparent 32%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .demo-banner {
+      background: #1a1f28;
+      border-bottom: 1px solid var(--line);
+      color: #c6cedb;
+      font-size: 13px;
+      text-align: center;
+      padding: 9px 16px;
+    }
+
+    .demo-banner strong {
+      color: #ff8e72;
+      font-weight: 600;
+    }
+
+    .container {
+      width: min(1100px, 100% - 32px);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 13, 16, 0.84);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: 0.4px;
+    }
+
+    .rec-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(255, 91, 54, 0.9);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.86); }
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 26px rgba(255, 91, 54, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: #e94d29;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--line);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* 首屏 */
+    .hero {
+      padding: 64px 0 72px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 91, 54, 0.35);
+      color: #ff9c84;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4.4vw, 48px);
+      line-height: 1.18;
+      letter-spacing: -0.6px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p.lead {
+      font-size: 16.5px;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hero-meta span::before {
+      content: "● ";
+      color: var(--ok);
+      font-size: 10px;
+      vertical-align: middle;
+    }
+
+    /* 交互控制台 */
+    .console {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .console-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #ff9c84;
+    }
+
+    .viewfinder {
+      position: relative;
+      height: 220px;
+      border-radius: 16px;
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        radial-gradient(circle at 50% 60%, #243144, #0f131a 72%);
+      background-size: 28px 28px, 28px 28px, auto;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: grid;
+      place-items: center;
+    }
+
+    .scene-horizon {
+      position: absolute;
+      inset: -30px;
+      background:
+        radial-gradient(circle at 30% 42%, rgba(255, 160, 104, 0.35) 0 12%, transparent 28%),
+        radial-gradient(circle at 72% 55%, rgba(92, 162, 255, 0.25) 0 14%, transparent 34%),
+        linear-gradient(180deg, transparent 58%, rgba(255, 255, 255, 0.06) 59%, transparent 62%);
+      transition: transform 0.12s ease-out;
+      pointer-events: none;
+    }
+
+    .reticle {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+    }
+
+    .reticle::before,
+    .reticle::after {
+      content: "";
+      position: absolute;
+      background: rgba(255, 91, 54, 0.9);
+    }
+
+    .reticle::before {
+      width: 18px;
+      height: 1.5px;
+    }
+
+    .reticle::after {
+      width: 1.5px;
+      height: 18px;
+    }
+
+    .vf-readout {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: rgba(243, 245, 248, 0.8);
+    }
+
+    .controls {
+      margin-top: 18px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .slider-row {
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+    }
+
+    .slider-label b {
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .console-footer {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .console-footer .btn {
+      flex: 1;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+
+    /* 通用区块 */
+    section {
+      padding: 68px 0;
+    }
+
+    .section-elev {
+      background: rgba(255, 255, 255, 0.02);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 44px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(26px, 3.3vw, 34px);
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #ff9c84;
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    /* 兼容清单 */
+    .compat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .compat-item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .compat-item h4 {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .compat-item p {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* 隐私 & 定价 */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .privacy-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .privacy-list li::before {
+      content: "✓ ";
+      color: var(--ok);
+      font-weight: 700;
+    }
+
+    .price-card {
+      background: linear-gradient(160deg, #1d222c, #151921);
+      border: 1px solid rgba(255, 91, 54, 0.45);
+      border-radius: 22px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .price-big {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 10px 0 8px;
+    }
+
+    .price-big small {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 34px 0 46px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 860px) {
+      .hero,
+      .grid-3,
+      .compat-grid,
+      .split-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 40px 0 56px;
+        text-align: center;
+      }
+
+      .hero p.lead {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions,
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <strong>新版官网改版 Demo 预览（示意版）</strong> · 仅供效果预览，非正式官网 · 点击按钮将跳转原站
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="rec-dot"></span>
+        <span>UNDER20 Head Tracking</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">核心能力</a>
+        <a href="#compat">兼容条件</a>
+        <a href="#privacy">隐私与定价</a>
+      </nav>
+      <a class="btn btn-primary" href="https://under20app.com/" target="_blank" rel="noopener">前往原站</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="container hero">
+      <div>
+        <div class="pill">AirPods 头部追踪 × 口袋云台相机</div>
+        <h1>转头即转镜头，<span>解放双手</span>的沉浸式运镜</h1>
+        <p class="lead">
+          戴上支持头部追踪的 AirPods，通过 iPhone 实时驱动 Osmo Pocket 系列云台跟随你的视线转动。边走边拍、Vlog 探店、第一视角记录，再也不用腾出手拨摇杆。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://under20app.com/" target="_blank" rel="noopener">查看原站与支持页</a>
+          <a class="btn btn-ghost" href="#features">了解工作原理</a>
+        </div>
+        <div class="hero-meta">
+          <span>无需注册账号</span>
+          <span>数据仅本地实时计算</span>
+          <span>国区 App Store ¥19 买断</span>
+        </div>
+      </div>
+
+      <div class="console">
+        <div class="console-head">
+          <span class="badge-live"><span class="rec-dot" style="width:7px;height:7px;"></span> 头追跟随交互示意</span>
+          <span id="trackStatus">TRACKING: ON</span>
+        </div>
+
+        <div class="viewfinder">
+          <div class="scene-horizon" id="sceneHorizon"></div>
+          <div class="reticle"></div>
+          <div class="vf-readout">
+            <span>YAW <b id="yawVal">0°</b></span>
+            <span>PITCH <b id="pitchVal">0°</b></span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="slider-row">
+            <div class="slider-label">
+              <span>模拟左右转头（Yaw）</span>
+              <b id="yawText">0°</b>
+            </div>
+            <input type="range" id="yawSlider" min="-60" max="60" value="0" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-label">
+              <span>模拟上下抬头低头（Pitch）</span>
+              <b id="pitchText">0°</b>
+            </div>
+            <input type="range" id="pitchSlider" min="-35" max="35" value="0" />
+          </div>
+          <div class="console-footer">
+            <button class="btn btn-ghost" type="button" id="toggleBtn">暂停头追</button>
+            <button class="btn btn-primary" type="button" id="recenterBtn">镜头回中</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section-elev">
+      <div class="container">
+        <div class="section-head">
+          <h2>把原本繁琐的支持页，变成一眼看懂的拍摄神器</h2>
+          <p>让第一次搜索「口袋云台头追」或从社媒点进来的创作者，3 秒看明白它能拍出什么效果。</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-tag">01 · FOLLOW</span>
+            <h3>视线控制云台实时跟随</h3>
+            <p>借助 iPhone 连接 AirPods 与支持的口袋云台相机，头部转动角度实时映射到镜头朝向，边走边拍更自然。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">02 · RECENTER</span>
+            <h3>一键启停与镜头回中</h3>
+            <p>拍摄中随时一键开启或暂停头追；视角出现偏移时轻点「镜头回中」，云台立即回到正前方初始位。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">03 · LOCAL</span>
+            <h3>零注册、零广告、纯本地</h3>
+            <p>不需要注册登录，所有头部动作计算均在 iPhone 本地完成，不包含任何广告、统计或第三方追踪 SDK。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compat" class="container">
+      <div class="section-head">
+        <h2>准备这三样设备，马上开始</h2>
+        <p>把原本分散在 FAQ 里的硬件要求直观列清，减少买错退款和客服咨询。</p>
+      </div>
+      <div class="compat-grid">
+        <div class="compat-item">
+          <h4>手机系统</h4>
+          <p>iPhone · iOS 18 及以上</p>
+        </div>
+        <div class="compat-item">
+          <h4>支持耳机</h4>
+          <p>AirPods 3 / Pro / Max 等支持头追耳机</p>
+        </div>
+        <div class="compat-item">
+          <h4>兼容相机</h4>
+          <p>DJI Osmo Pocket 4 / 4 Pro 等无线云台</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" class="section-elev">
+      <div class="container split-2">
+        <div class="card" style="padding:32px;">
+          <span class="card-tag">PRIVACY FIRST</span>
+          <h3 style="font-size:24px;margin-bottom:8px;">为创作者保留最干净的隐私边界</h3>
+          <p>不索要无关权限，不上传你的拍摄数据与行动轨迹。</p>
+          <ul class="privacy-list">
+            <li>不收集姓名、手机号、邮箱、位置、通讯录、照片或视频</li>
+            <li>耳机头部动态数据仅在本地实时计算，不录音、不上传云端</li>
+            <li>故障诊断日志默认仅留存本地，仅在你主动点击导出时发送</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <div>
+            <span class="card-tag">APP STORE</span>
+            <h3 style="font-size:22px;">一次买断，无订阅套路</h3>
+            <div class="price-big">¥19 <small>/ 国区买断（以商店实时价格为准）</small></div>
+            <p style="color:var(--muted);font-size:14.5px;">不含广告、不含追踪器，下载即用。如需反馈兼容或连接问题，可联系官方支持邮箱 under20@qq.com。</p>
+          </div>
+          <a class="btn btn-primary" style="margin-top:26px;" href="https://under20app.com/" target="_blank" rel="noopener">前往 UNDER20 原站</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>新版官网改版 Demo 预览（示意版） · 产品信息整理自 UNDER20 公开页面 · 原站支持邮箱：under20@qq.com</p>
+    </div>
+  </footer>
+
+  <script>
+    const yawSlider = document.getElementById("yawSlider");
+    const pitchSlider = document.getElementById("pitchSlider");
+    const yawVal = document.getElementById("yawVal");
+    const pitchVal = document.getElementById("pitchVal");
+    const yawText = document.getElementById("yawText");
+    const pitchText = document.getElementById("pitchText");
+    const sceneHorizon = document.getElementById("sceneHorizon");
+    const toggleBtn = document.getElementById("toggleBtn");
+    const recenterBtn = document.getElementById("recenterBtn");
+    const trackStatus = document.getElementById("trackStatus");
+
+    let tracking = true;
+
+    function updateView() {
+      const yaw = Number(yawSlider.value);
+      const pitch = Number(pitchSlider.value);
+      yawVal.textContent = `${yaw}°`;
+      pitchVal.textContent = `${pitch}°`;
+      yawText.textContent = `${yaw}°`;
+      pitchText.textContent = `${pitch}°`;
+      if (tracking) {
+        sceneHorizon.style.transform = `translate(${-yaw * 0.6}px, ${pitch * 0.7}px)`;
+      }
+    }
+
+    yawSlider.addEventListener("input", updateView);
+    pitchSlider.addEventListener("input", updateView);
+
+    toggleBtn.addEventListener("click", () => {
+      tracking = !tracking;
+      toggleBtn.textContent = tracking ? "暂停头追" : "开启头追";
+      trackStatus.textContent = tracking ? "TRACKING: ON" : "TRACKING: PAUSED";
+      if (tracking) updateView();
+    });
+
+    recenterBtn.addEventListener("click", () => {
+      yawSlider.value = 0;
+      pitchSlider.value = 0;
+      sceneHorizon.style.transform = "translate(0px, 0px)";
+      yawVal.textContent = "0°";
+      pitchVal.textContent = "0°";
+      yawText.textContent = "0°";
+      pitchText.textContent = "0°";
+    });
+  </script>
+</body>
+</html>
