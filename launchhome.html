@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaunchHome · 新版官网改版 Demo 预览（示意版）</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --card: #ffffff;
+      --text: #14171a;
+      --muted: #606975;
+      --accent: #0071e3;
+      --accent-dark: #005ec2;
+      --accent-soft: #e8f2fd;
+      --line: #e2e6ec;
+      --shadow: 0 18px 46px rgba(15, 23, 42, 0.08);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .demo-banner {
+      background: #14171a;
+      color: #e6ebf1;
+      font-size: 13px;
+      text-align: center;
+      padding: 9px 16px;
+    }
+
+    .demo-banner strong {
+      color: #7cc0ff;
+      font-weight: 600;
+    }
+
+    .container {
+      width: min(1120px, 100% - 32px);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(245, 246, 248, 0.84);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.2px;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #2b8eff, #005ecb);
+      display: grid;
+      grid-template-columns: repeat(2, 6px);
+      gap: 3px;
+      place-content: center;
+      box-shadow: 0 6px 16px rgba(0, 113, 227, 0.28);
+    }
+
+    .brand-icon i {
+      width: 6px;
+      height: 6px;
+      border-radius: 2px;
+      background: #fff;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.16s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(0, 113, 227, 0.24);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--line);
+    }
+
+    .btn-secondary:hover {
+      background: #eef1f5;
+    }
+
+    /* 首屏 */
+    .hero {
+      padding: 58px 0 70px;
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4.3vw, 48px);
+      line-height: 1.16;
+      letter-spacing: -0.8px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p.lead {
+      font-size: 16.5px;
+      color: var(--muted);
+      margin-bottom: 26px;
+      max-width: 500px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hero-meta span::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* 交互启动台模拟窗口 */
+    .mac-window {
+      background: linear-gradient(160deg, #1d293f 0%, #2a3e5c 52%, #1e2a40 100%);
+      border-radius: 22px;
+      padding: 18px 20px 22px;
+      box-shadow: 0 28px 64px rgba(15, 23, 42, 0.24);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .mac-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .traffic {
+      display: flex;
+      gap: 6px;
+    }
+
+    .traffic i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 3px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 11.5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .mode-btn.active {
+      background: #fff;
+      color: #14171a;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 240px;
+      margin: 0 auto 18px;
+      display: block;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 12.5px;
+      text-align: center;
+      outline: none;
+    }
+
+    .search-box::placeholder {
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px 10px;
+      min-height: 205px;
+    }
+
+    .app-grid.list-mode {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      max-height: 205px;
+      overflow-y: auto;
+    }
+
+    .app-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.92);
+      transition: transform 0.16s ease;
+    }
+
+    .app-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .app-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 700;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.24);
+    }
+
+    .list-mode .app-item {
+      flex-direction: row;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 7px 12px;
+      gap: 12px;
+    }
+
+    .list-mode .app-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      font-size: 13px;
+    }
+
+    .mac-caption {
+      text-align: center;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.65);
+      margin-top: 14px;
+    }
+
+    /* 通用区块 */
+    section {
+      padding: 68px 0;
+    }
+
+    .section-white {
+      background: #fff;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 42px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(26px, 3.2vw, 34px);
+      letter-spacing: -0.4px;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-soft {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .card-num {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .card h3,
+    .card-soft h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .card p,
+    .card-soft p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* 定价 */
+    .pricing-wrap {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .price-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-card.featured {
+      border-color: var(--accent);
+      position: relative;
+    }
+
+    .price-tag {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .price-value {
+      font-size: 38px;
+      font-weight: 800;
+      margin: 8px 0 6px;
+      letter-spacing: -1px;
+    }
+
+    .price-value small {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .price-list {
+      list-style: none;
+      margin: 18px 0 26px;
+      display: grid;
+      gap: 10px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .price-list li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    details {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 22px;
+    }
+
+    summary {
+      font-weight: 600;
+      font-size: 15.5px;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    details p {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-top: 10px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 34px 0 46px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 40px 0 54px;
+        text-align: center;
+      }
+
+      .hero p.lead {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions,
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .grid-4,
+      .grid-3,
+      .pricing-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <strong>新版官网改版 Demo 预览（示意版）</strong> · 仅供效果查看，非正式官网 · 点击下载将跳转原站
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-icon"><i></i><i></i><i></i><i></i></span>
+        <span>LaunchHome</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">功能</a>
+        <a href="#trust">安全与隐私</a>
+        <a href="#pricing">价格</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <a class="btn btn-primary" href="https://launchhome.app/zh/" target="_blank" rel="noopener">免费下载</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="container hero">
+      <div>
+        <div class="pill">macOS 26 启动台原生替代 · 补齐原站功能与定价页</div>
+        <h1>把熟悉的<span>启动台</span>，重新装回你的 Mac</h1>
+        <p class="lead">
+          从 macOS 26 起，F4 打开的只剩一个冰冷的长列表。LaunchHome 用轻量原生体验，把全屏翻页网格、文件夹整理、拖拽排序和打字即搜都找了回来。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://launchhome.app/zh/" target="_blank" rel="noopener">前往原站免费下载</a>
+          <a class="btn btn-secondary" href="#pricing">查看买断价格</a>
+        </div>
+        <div class="hero-meta">
+          <span>基础功能永久免费</span>
+          <span>7 天 Pro 试用</span>
+          <span>$9.9 一次买断 / 3 台设备</span>
+        </div>
+      </div>
+
+      <div class="mac-window">
+        <div class="mac-bar">
+          <div class="traffic">
+            <i style="background:#ff5f57;"></i>
+            <i style="background:#febc2e;"></i>
+            <i style="background:#28c840;"></i>
+          </div>
+          <div class="mode-switch">
+            <button class="mode-btn active" type="button" onclick="setMode('grid', this)">LaunchHome 网格</button>
+            <button class="mode-btn" type="button" onclick="setMode('list', this)">原生长列表</button>
+          </div>
+        </div>
+
+        <input class="search-box" id="appSearch" type="text" placeholder="打字即搜应用，例如：Safari、笔记" />
+
+        <div class="app-grid" id="appGrid"></div>
+        <div class="mac-caption">交互示意：可切换「网格 vs 长列表」对比，并实时打字搜索</div>
+      </div>
+    </section>
+
+    <section id="features" class="section-white">
+      <div class="container">
+        <div class="section-head">
+          <h2>原站导航补齐：熟悉的肌肉记忆，一步回来</h2>
+          <p>修复了原站首屏演示视频无法加载及中下方锚点板块缺失的问题，让用户 3 秒看懂所有核心功能。</p>
+        </div>
+        <div class="grid-4">
+          <div class="card-soft">
+            <span class="card-num">01</span>
+            <h3>全屏图标网格</h3>
+            <p>还原熟悉的翻页式全屏图标布局，告别挤在一起的单一应用长列表。</p>
+          </div>
+          <div class="card-soft">
+            <span class="card-num">02</span>
+            <h3>文件夹与拖拽排序</h3>
+            <p>按工作、影音、工具自由分组，拖拽即可调整顺序和归类，顺手如初。</p>
+          </div>
+          <div class="card-soft">
+            <span class="card-num">03</span>
+            <h3>打字即搜</h3>
+            <p>呼出启动台后直接敲键盘首字母或名称，毫秒级定位目标应用并回车打开。</p>
+          </div>
+          <div class="card-soft">
+            <span class="card-num">04</span>
+            <h3>手势与快捷键</h3>
+            <p>贴合 macOS 原生触控板手势与 F4 等习惯入口，无需改变多年操作习惯。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trust" class="container">
+      <div class="section-head">
+        <h2>轻量、原生、安全与隐私</h2>
+        <p>启动台每天要呼出几十次，所以克制资源占用和干净的数据边界同样重要。</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>原生开发，低内存常驻</h3>
+          <p>针对 macOS 原生打造，后台安静待命不拖慢续航，点击即开零卡顿。</p>
+        </div>
+        <div class="card">
+          <h3>本地优先，无需账号</h3>
+          <p>应用列表与排序布局保存在本机，不需要强制注册登录云端账号。</p>
+        </div>
+        <div class="card">
+          <h3>不收集隐私数据</h3>
+          <p>纯粹的桌面启动器，没有冗余弹窗、无广告推荐、不上传你的应用使用习惯。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section-white">
+      <div class="container">
+        <div class="section-head">
+          <h2>基础永久免费，Pro 一次买断</h2>
+          <p>告别按月订阅压力，一张许可证可同时在 3 台 Mac 上激活使用。</p>
+        </div>
+        <div class="pricing-wrap">
+          <div class="price-card">
+            <h3>基础版</h3>
+            <div class="price-value">$0 <small>/ 永久免费</small></div>
+            <ul class="price-list">
+              <li>经典全屏网格启动台体验</li>
+              <li>实时打字搜索快速打开应用</li>
+              <li>附带 7 天 Pro 完整功能试用</li>
+            </ul>
+            <a class="btn btn-secondary" href="https://launchhome.app/zh/" target="_blank" rel="noopener">前往原站下载</a>
+          </div>
+          <div class="price-card featured">
+            <span class="price-tag">一次买断</span>
+            <h3>Pro 永久授权</h3>
+            <div class="price-value">$9.9 <small>/ 3 台设备（以原站实时价为准）</small></div>
+            <ul class="price-list">
+              <li>一次付费永久使用，无自动续费</li>
+              <li>最多支持 3 台本人 Mac 设备</li>
+              <li>完整解锁文件夹、自定义排序等进阶特性</li>
+            </ul>
+            <a class="btn btn-primary" href="https://launchhome.app/zh/" target="_blank" rel="noopener">前往原站了解</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="container">
+      <div class="section-head">
+        <h2>常见问题</h2>
+        <p>把原本缺失的 FAQ 补齐到首页，直接减少下载前顾虑。</p>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>为什么我升级 macOS 26 后找不到原来的启动台了？</summary>
+          <p>macOS 26 调整了原生启动台交互，默认 F4 呼出的是长列表形式。LaunchHome 专门用于还原熟悉的翻页网格、文件夹和手势体验。</p>
+        </details>
+        <details>
+          <summary>买断版是永久的吗？换新 Mac 怎么办？</summary>
+          <p>Pro 为一次性买断制（$9.9 / 3 台设备），不含按月订阅或自动续费。具体授权迁移规则请以原站说明或联系 support@launchhome.app 为准。</p>
+        </details>
+        <details>
+          <summary>这个页面可以直接下载吗？</summary>
+          <p>本页为新版官网改版 Demo 示意版预览，点击页面中所有「免费下载 / 前往原站」按钮均会跳转到 launchhome.app 官方页面。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>新版官网改版 Demo 预览（示意版） · 产品信息整理自 LaunchHome 公开页面 · 官方支持邮箱：support@launchhome.app</p>
+    </div>
+  </footer>
+
+  <script>
+    const apps = [
+      { name: "Safari", icon: "🧭", bg: "linear-gradient(145deg,#34aadc,#007aff)" },
+      { name: "笔记", icon: "📝", bg: "linear-gradient(145deg,#ffd60a,#f5a623)" },
+      { name: "微信", icon: "💬", bg: "linear-gradient(145deg,#42d674,#07c160)" },
+      { name: "音乐", icon: "🎵", bg: "linear-gradient(145deg,#ff5e7e,#fa233b)" },
+      { name: "日历", icon: "📅", bg: "linear-gradient(145deg,#ff7b72,#e53935)" },
+      { name: "相册", icon: "🌈", bg: "linear-gradient(145deg,#a18cd1,#fbc2eb)" },
+      { name: "终端", icon: ">_", bg: "linear-gradient(145deg,#3a3f47,#1c1e22)" },
+      { name: "设置", icon: "⚙️", bg: "linear-gradient(145deg,#9aa5b1,#52606d)" }
+    ];
+
+    const appGrid = document.getElementById("appGrid");
+    const appSearch = document.getElementById("appSearch");
+
+    function renderApps() {
+      const q = appSearch.value.trim().toLowerCase();
+      const filtered = apps.filter((a) => a.name.toLowerCase().includes(q));
+      if (!filtered.length) {
+        appGrid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:rgba(255,255,255,.7);padding:32px 0;font-size:13px;">未找到匹配应用，试试输入“笔记”或“Safari”</div>`;
+        return;
+      }
+      appGrid.innerHTML = filtered
+        .map(
+          (a) => `
+          <div class="app-item">
+            <div class="app-icon" style="background:${a.bg}">${a.icon}</div>
+            <span>${a.name}</span>
+          </div>`
+        )
+        .join("");
+    }
+
+    function setMode(mode, btn) {
+      document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      appGrid.classList.toggle("list-mode", mode === "list");
+    }
+
+    appSearch.addEventListener("input", renderApps);
+    renderApps();
+  </script>
+</body>
+</html>
