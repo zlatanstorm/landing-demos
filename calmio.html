@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>轻静 Calmio · 新版官网改版 Demo 预览（示意版）</title>
+  <style>
+    :root {
+      --bg: #0c1218;
+      --bg-soft: #111a22;
+      --card: rgba(255, 255, 255, 0.045);
+      --line: rgba(255, 255, 255, 0.1);
+      --text: #eef3f7;
+      --muted: #98a9b8;
+      --accent: #68c5b6;
+      --accent-dark: #4ea89a;
+      --accent-soft: rgba(104, 197, 182, 0.14);
+      --glow-1: rgba(104, 197, 182, 0.22);
+      --glow-2: rgba(94, 146, 224, 0.18);
+      --radius: 22px;
+    }
+
+    body.theme-fire {
+      --accent: #f0a16b;
+      --accent-dark: #d68550;
+      --accent-soft: rgba(240, 161, 107, 0.15);
+      --glow-1: rgba(240, 130, 74, 0.22);
+      --glow-2: rgba(186, 98, 66, 0.16);
+    }
+
+    body.theme-ocean {
+      --accent: #7cb4ff;
+      --accent-dark: #5896e8;
+      --accent-soft: rgba(124, 180, 255, 0.15);
+      --glow-1: rgba(74, 144, 226, 0.22);
+      --glow-2: rgba(76, 200, 198, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at 78% 12%, var(--glow-1), transparent 36%),
+        radial-gradient(circle at 18% 24%, var(--glow-2), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.45s ease;
+    }
+
+    .demo-banner {
+      background: rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid var(--line);
+      color: #c8d4df;
+      font-size: 13px;
+      text-align: center;
+      padding: 9px 16px;
+    }
+
+    .demo-banner strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .container {
+      width: min(1100px, 100% - 32px);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(12, 18, 24, 0.8);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .brand-orb {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff, var(--accent) 55%, #1d3540);
+      box-shadow: 0 0 18px var(--glow-1);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.16s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1116;
+      box-shadow: 0 10px 26px rgba(104, 197, 182, 0.24);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--line);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* 首屏 */
+    .hero {
+      padding: 62px 0 72px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4.4vw, 48px);
+      line-height: 1.18;
+      letter-spacing: -0.6px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p.lead {
+      font-size: 16.5px;
+      color: var(--muted);
+      margin-bottom: 26px;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hero-meta span::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* 交互混音台 */
+    .mixer {
+      background: rgba(16, 24, 32, 0.78);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 24px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 28px 66px rgba(0, 0, 0, 0.45);
+    }
+
+    .mixer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+
+    .mixer-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .scene-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: #0b1116;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .tracks {
+      display: grid;
+      gap: 14px;
+    }
+
+    .track {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 13px 16px;
+    }
+
+    .track-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+    }
+
+    .track-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .mixer-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .mixer-actions .btn {
+      flex: 1;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+
+    .mixer-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* 区块 */
+    section {
+      padding: 68px 0;
+    }
+
+    .section-soft {
+      background: rgba(255, 255, 255, 0.02);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 42px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(26px, 3.3vw, 34px);
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    /* 定价 */
+    .pricing-wrap {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .price-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-card.featured {
+      border-color: var(--accent);
+      position: relative;
+    }
+
+    .price-tag {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: var(--accent);
+      color: #0b1116;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .price-value {
+      font-size: 32px;
+      font-weight: 800;
+      margin: 10px 0 6px;
+    }
+
+    .price-value small {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .price-list {
+      list-style: none;
+      margin: 18px 0 26px;
+      display: grid;
+      gap: 10px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .price-list li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 34px 0 46px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 860px) {
+      .hero,
+      .grid-3,
+      .pricing-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 40px 0 56px;
+        text-align: center;
+      }
+
+      .hero p.lead {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions,
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <strong>新版官网改版 Demo 预览（示意版）</strong> · 仅供效果查看，非正式官网 · 点击下载将跳转微软商店
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-orb"></span>
+        <span>轻静 Calmio</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">核心亮点</a>
+        <a href="#visuals">声景与明信片</a>
+        <a href="#pricing">买断说明</a>
+      </nav>
+      <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9P2KLD7TV3L0" target="_blank" rel="noopener">微软商店下载</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="container hero">
+      <div>
+        <div class="pill">Windows 11 原生 WinUI 3 · 拒绝 Electron 套壳</div>
+        <h1>打开电脑，就有<span>安静、纯净</span>的自然白噪音陪你</h1>
+        <p class="lead">
+          专为 Windows 10/11 打造的极简白噪音与动态氛围软件。9 种无缝循环高保真声景、18 种硬件加速实时渲染背景，纯本地运行、无广告、无账号、无订阅陷阱。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9P2KLD7TV3L0" target="_blank" rel="noopener">前往微软商店免费试用</a>
+          <a class="btn btn-ghost" href="#features">看它强在哪</a>
+        </div>
+        <div class="hero-meta">
+          <span>极低内存占用</span>
+          <span>离线纯本地运行</span>
+          <span>一次买断 · 后续更新免费</span>
+        </div>
+      </div>
+
+      <div class="mixer">
+        <div class="mixer-top">
+          <div class="mixer-title">多轨声景混音台（可发声试听示意）</div>
+          <div class="scene-dots">
+            <button class="chip active" type="button" onclick="setScene('', this)">极光</button>
+            <button class="chip" type="button" onclick="setScene('theme-fire', this)">暖焰</button>
+            <button class="chip" type="button" onclick="setScene('theme-ocean', this)">潮汐</button>
+          </div>
+        </div>
+
+        <div class="tracks">
+          <div class="track">
+            <div class="track-head">
+              <span>细雨 · Soft Rain</span>
+              <span class="track-val" id="rainVal">55%</span>
+            </div>
+            <input type="range" id="rainSlider" min="0" max="100" value="55" />
+          </div>
+          <div class="track">
+            <div class="track-head">
+              <span>林间微风 · Forest Breeze</span>
+              <span class="track-val" id="windVal">30%</span>
+            </div>
+            <input type="range" id="windSlider" min="0" max="100" value="30" />
+          </div>
+          <div class="track">
+            <div class="track-head">
+              <span>壁炉底噪 · Warm Hearth</span>
+              <span class="track-val" id="fireVal">0%</span>
+            </div>
+            <input type="range" id="fireSlider" min="0" max="100" value="0" />
+          </div>
+        </div>
+
+        <div class="mixer-actions">
+          <button class="btn btn-primary" type="button" id="audioToggle">▶ 开启网页轻声试听</button>
+          <button class="btn btn-ghost" type="button" id="muteBtn">静音归零</button>
+        </div>
+        <p class="mixer-note">网页端用浏览器原生音频合成模拟白噪音氛围，正式桌面版采用 48kHz 无缝循环音源。</p>
+      </div>
+    </section>
+
+    <section id="features" class="section-soft">
+      <div class="container">
+        <div class="section-head">
+          <h2>不臃肿、不打扰，为专注和助眠而生</h2>
+          <p>相比动辄数百 MB 内存的套壳软件，Calmio 用 Windows 原生技术栈做到轻盈如羽。</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-tag">NATIVE</span>
+            <h3>WinUI 3 + Win2D 原生架构</h3>
+            <p>拒绝 Electron 套壳，内存占用极低；WASAPI 48kHz 混音引擎消除循环接缝爆音，支持蓝牙设备无感热切换。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">9 SOUNDS</span>
+            <h3>9 种高保真自然声景</h3>
+            <p>细雨、壁炉柴火、远雷、深海浪声、林间微风、晨间鸟鸣、溪流潺潺、静谧夜虫、咖啡馆，支持独立音量微调。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">PRIVACY</span>
+            <h3>纯本地、零广告、无账号</h3>
+            <p>不强制登录、不追踪使用习惯、离线也能流畅播放，还有 15/30/60 分钟平滑淡出睡眠定时与防熄屏支持。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visuals" class="container">
+      <div class="section-head">
+        <h2>18 种实时氛围视觉 & 声音明信片</h2>
+        <p>不只是听得舒服，放在副屏或角落画中画里也是一道治愈的桌面风景。</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>HLSL 实时渲染背景</h3>
+          <p>窗面雨滴、壁炉暖焰、静谧落雪、北极极光、黑胶唱片、禅坐光晕等 18 种动态视觉，可随音频能量微微呼吸联动。</p>
+        </div>
+        <div class="card">
+          <h3>声音明信片无后端分享</h3>
+          <p>将当前混音配方、快照和寄语生成带二维码或 `calmio://` 口令的竖版明信片，他人扫码即可在本地完整还原。</p>
+        </div>
+        <div class="card">
+          <h3>画中画与呼吸引导</h3>
+          <p>支持置顶小窗（CompactOverlay）、系统托盘快捷面板，以及 4-7-8 放松呼吸与盒式呼吸引导，随时放空两分钟。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section-soft">
+      <div class="container">
+        <div class="section-head">
+          <h2>免费试用，一次买断无订阅</h2>
+          <p>不玩按月自动续费套路，买断后后续新增官方音源与背景特效均不二次收费。</p>
+        </div>
+        <div class="pricing-wrap">
+          <div class="price-card">
+            <h3>免费试用</h3>
+            <div class="price-value">¥0 <small>/ 微软商店下载</small></div>
+            <ul class="price-list">
+              <li>体验内置核心白噪音与混音台</li>
+              <li>无广告、无账号、纯本地离线使用</li>
+              <li>支持睡眠定时淡出与画中画小窗</li>
+            </ul>
+            <a class="btn btn-ghost" href="https://apps.microsoft.com/detail/9P2KLD7TV3L0" target="_blank" rel="noopener">前往微软商店</a>
+          </div>
+          <div class="price-card featured">
+            <span class="price-tag">一次买断</span>
+            <h3>完整买断版</h3>
+            <div class="price-value">买断制 <small>/ 以微软商店实时价为准</small></div>
+            <ul class="price-list">
+              <li>解锁导入本地自定义音频与动态视频背景</li>
+              <li>永久免订阅，无自动续费压力</li>
+              <li>包含后续新增官方音源与背景特效更新</li>
+            </ul>
+            <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9P2KLD7TV3L0" target="_blank" rel="noopener">前往微软商店获取</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>新版官网改版 Demo 预览（示意版） · 产品信息整理自 Calmio 微软商店与公开页面 · 开发者邮箱：hippiezhou@outlook.com</p>
+    </div>
+  </footer>
+
+  <script>
+    const rainSlider = document.getElementById("rainSlider");
+    const windSlider = document.getElementById("windSlider");
+    const fireSlider = document.getElementById("fireSlider");
+    const rainVal = document.getElementById("rainVal");
+    const windVal = document.getElementById("windVal");
+    const fireVal = document.getElementById("fireVal");
+    const audioToggle = document.getElementById("audioToggle");
+    const muteBtn = document.getElementById("muteBtn");
+
+    let audioCtx = null;
+    let isPlaying = false;
+    let gainRain = null;
+    let gainWind = null;
+    let gainFire = null;
+
+    function createNoiseNode(ctx, type) {
+      const bufferSize = ctx.sampleRate * 2;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      let lastOut = 0.0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        if (type === "brown") {
+          data[i] = (lastOut + 0.02 * white) / 1.02;
+          lastOut = data[i];
+          data[i] *= 2.4;
+        } else {
+          data[i] = white * 0.35;
+        }
+      }
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.loop = true;
+      return source;
+    }
+
+    function initAudio() {
+      if (audioCtx) return;
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+
+      // 细雨：高频柔和过滤白噪
+      const rainSrc = createNoiseNode(audioCtx, "white");
+      const rainFilter = audioCtx.createBiquadFilter();
+      rainFilter.type = "bandpass";
+      rainFilter.frequency.value = 1800;
+      rainFilter.Q.value = 0.6;
+      gainRain = audioCtx.createGain();
+      rainSrc.connect(rainFilter).connect(gainRain).connect(audioCtx.destination);
+      rainSrc.start();
+
+      // 微风：低频带通棕色噪声
+      const windSrc = createNoiseNode(audioCtx, "brown");
+      const windFilter = audioCtx.createBiquadFilter();
+      windFilter.type = "lowpass";
+      windFilter.frequency.value = 420;
+      gainWind = audioCtx.createGain();
+      windSrc.connect(windFilter).connect(gainWind).connect(audioCtx.destination);
+      windSrc.start();
+
+      // 壁炉底噪：更低沉暖噪
+      const fireSrc = createNoiseNode(audioCtx, "brown");
+      const fireFilter = audioCtx.createBiquadFilter();
+      fireFilter.type = "lowpass";
+      fireFilter.frequency.value = 190;
+      gainFire = audioCtx.createGain();
+      fireSrc.connect(fireFilter).connect(gainFire).connect(audioCtx.destination);
+      fireSrc.start();
+
+      updateGains();
+    }
+
+    function updateGains() {
+      rainVal.textContent = `${rainSlider.value}%`;
+      windVal.textContent = `${windSlider.value}%`;
+      fireVal.textContent = `${fireSlider.value}%`;
+      if (!audioCtx || !isPlaying) return;
+      gainRain.gain.value = (rainSlider.value / 100) * 0.25;
+      gainWind.gain.value = (windSlider.value / 100) * 0.35;
+      gainFire.gain.value = (fireSlider.value / 100) * 0.4;
+    }
+
+    audioToggle.addEventListener("click", async () => {
+      initAudio();
+      if (audioCtx.state === "suspended") await audioCtx.resume();
+      isPlaying = !isPlaying;
+      if (isPlaying) {
+        updateGains();
+        audioToggle.textContent = "⏸ 暂停网页轻声试听";
+      } else {
+        gainRain.gain.value = 0;
+        gainWind.gain.value = 0;
+        gainFire.gain.value = 0;
+        audioToggle.textContent = "▶ 开启网页轻声试听";
+      }
+    });
+
+    muteBtn.addEventListener("click", () => {
+      rainSlider.value = 0;
+      windSlider.value = 0;
+      fireSlider.value = 0;
+      updateGains();
+    });
+
+    rainSlider.addEventListener("input", updateGains);
+    windSlider.addEventListener("input", updateGains);
+    fireSlider.addEventListener("input", updateGains);
+
+    function setScene(themeClass, btn) {
+      document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+      btn.classList.add("active");
+      document.body.className = themeClass;
+    }
+  </script>
+</body>
+</html>
